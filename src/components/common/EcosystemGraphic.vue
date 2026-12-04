@@ -1,7 +1,7 @@
 <template>
   <!-- Decorative: the node labels are repeated in the surrounding copy, so the
        whole graphic is hidden from assistive technology. -->
-  <div class="eco" aria-hidden="true">
+  <div ref="root" class="eco" :class="{ 'eco--paused': paused }" aria-hidden="true">
     <svg class="eco__svg" viewBox="0 0 480 420" width="480" height="420" role="presentation" focusable="false">
       <defs>
         <radialGradient id="ecoCore" cx="40%" cy="32%" r="74%">
@@ -32,10 +32,14 @@
           <stop offset="0%" stop-color="#020617" stop-opacity="0.6" />
           <stop offset="100%" stop-color="#020617" stop-opacity="0" />
         </radialGradient>
-        <filter id="ecoGlow" x="-80%" y="-80%" width="260%" height="260%">
-          <feGaussianBlur stdDeviation="11" result="b" />
-          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-        </filter>
+        <!-- The core's glow is a gradient, not a blur filter. The core breathes,
+             and a blurred element that changes is re-blurred on every frame;
+             a gradient costs nothing to redraw. -->
+        <radialGradient id="ecoCoreGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="52%" stop-color="#3B82F6" stop-opacity="0.55" />
+          <stop offset="72%" stop-color="#3B82F6" stop-opacity="0.18" />
+          <stop offset="100%" stop-color="#3B82F6" stop-opacity="0" />
+        </radialGradient>
       </defs>
 
       <!-- The orbital plane: a circle seen at a tilt, so an ellipse -->
@@ -83,7 +87,8 @@
         <ellipse :cx="CX" :cy="CY" :rx="64" :ry="26" fill="none" stroke="rgba(96,165,250,0.4)" stroke-width="1.2" />
         <line :x1="CX" :y1="CY" :x2="CX" :y2="coreY + 50" stroke="rgba(125,211,252,0.4)" stroke-width="1" stroke-dasharray="2 4" />
         <circle :cx="CX" :cy="coreY" r="66" fill="none" stroke="rgba(125,211,252,0.16)" stroke-width="1" />
-        <circle :cx="CX" :cy="coreY" r="52" fill="url(#ecoCore)" filter="url(#ecoGlow)" />
+        <circle :cx="CX" :cy="coreY" r="88" fill="url(#ecoCoreGlow)" />
+        <circle :cx="CX" :cy="coreY" r="52" fill="url(#ecoCore)" />
         <circle :cx="CX" :cy="coreY" r="52" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.3" />
         <ellipse :cx="CX" :cy="coreY" rx="52" ry="18" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1" />
         <text :x="CX" :y="coreY - 4" class="eco__core-label">HiTrace</text>
@@ -117,6 +122,23 @@
  * the depth cues - size, contact shadow, stem length, overlap order - are all
  * computed from one number and stay correct at any size.
  */
+import { ref, onMounted, onBeforeUnmount } from 'vue'
+
+/* The ambient loops (bobbing nodes, breathing core, travelling pulses) only
+   run while the graphic is on screen. Scrolled away, they are paused rather
+   than left animating something nobody can see. */
+const root = ref(null)
+const paused = ref(false)
+let visibility = null
+
+onMounted(() => {
+  if (!('IntersectionObserver' in window) || !root.value) return
+  visibility = new IntersectionObserver(([entry]) => { paused.value = !entry.isIntersecting })
+  visibility.observe(root.value)
+})
+
+onBeforeUnmount(() => visibility?.disconnect())
+
 const CX = 240
 const CY = 240
 const RX = 172
@@ -259,6 +281,13 @@ const pulsePath = (index) => {
   18% { opacity: 1; }
   82% { opacity: 1; }
   100% { offset-distance: 100%; opacity: 0; }
+}
+
+.eco--paused .eco__node,
+.eco--paused .eco__core,
+.eco--paused .eco__orbit,
+.eco--paused .eco__pulse {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {

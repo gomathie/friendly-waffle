@@ -269,7 +269,7 @@ onBeforeUnmount(() => applyParallax.cancel())
   position: absolute;
   inset: -6%;
   transform: translate3d(calc(var(--px) * 14px), calc(var(--py) * 10px), 0);
-  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--motion-enter) var(--ease-out);
   background:
     radial-gradient(ellipse 60% 70% at 78% 18%, rgba(37, 99, 235, 0.34) 0%, transparent 62%),
     radial-gradient(ellipse 50% 60% at 92% 72%, rgba(13, 148, 136, 0.2) 0%, transparent 60%),
@@ -280,7 +280,7 @@ onBeforeUnmount(() => applyParallax.cancel())
   position: absolute;
   inset: -4%;
   transform: translate3d(calc(var(--px) * -26px), calc(var(--py) * -16px), 0);
-  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--motion-enter) var(--ease-out);
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
@@ -302,7 +302,7 @@ onBeforeUnmount(() => applyParallax.cancel())
 .hhero__eyebrow {
   color: var(--color-primary-on-dark);
   margin-bottom: var(--space-5);
-  animation: fadeInUp 0.6s ease both;
+  animation: fadeInUp var(--motion-enter) var(--ease-out) both;
 }
 
 .hhero__title {
@@ -313,7 +313,7 @@ onBeforeUnmount(() => applyParallax.cancel())
   color: var(--color-text-light);
   margin-bottom: var(--space-6);
   max-width: 15ch;
-  animation: fadeInUp 0.6s ease 0.08s both;
+  animation: fadeInUp var(--motion-enter) var(--ease-out) calc(var(--motion-stagger) * 1) both;
 }
 
 .hhero__sub {
@@ -322,14 +322,14 @@ onBeforeUnmount(() => applyParallax.cancel())
   line-height: var(--line-height-relaxed);
   max-width: 52ch;
   margin-bottom: var(--space-10);
-  animation: fadeInUp 0.6s ease 0.16s both;
+  animation: fadeInUp var(--motion-enter) var(--ease-out) calc(var(--motion-stagger) * 2) both;
 }
 
 .hhero__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-4);
-  animation: fadeInUp 0.6s ease 0.24s both;
+  animation: fadeInUp var(--motion-enter) var(--ease-out) calc(var(--motion-stagger) * 3) both;
 }
 
 .hhero__strip {
@@ -339,7 +339,7 @@ onBeforeUnmount(() => applyParallax.cancel())
   margin-top: var(--space-12);
   padding-top: var(--space-6);
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  animation: fadeInUp 0.6s ease 0.32s both;
+  animation: fadeInUp var(--motion-enter) var(--ease-out) calc(var(--motion-stagger) * 4) both;
 }
 
 .hhero__strip li {
@@ -359,13 +359,13 @@ onBeforeUnmount(() => applyParallax.cancel())
 }
 
 .hhero__visual {
-  animation: fadeIn 0.9s ease 0.3s both;
+  animation: fadeIn var(--motion-enter) var(--ease-out) calc(var(--motion-stagger) * 2) both;
   transform:
     perspective(1100px)
     translate3d(calc(var(--px) * 22px), calc(var(--py) * 14px), 0)
     rotateY(calc(var(--px) * -5deg))
     rotateX(calc(var(--py) * 4deg));
-  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform var(--motion-enter) var(--ease-out);
   will-change: transform;
 }
 

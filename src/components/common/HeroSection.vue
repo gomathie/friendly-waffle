@@ -147,7 +147,7 @@ const hasActions = computed(() => Boolean(props.ctaText || props.secondaryText |
 .phero__eyebrow {
   color: var(--color-primary-on-dark);
   margin-bottom: var(--space-5);
-  animation: fadeInUp 0.5s ease both;
+  animation: fadeInUp var(--motion-enter) var(--ease-out) both;
 }
 
 .phero__title {
@@ -158,7 +158,7 @@ const hasActions = computed(() => Boolean(props.ctaText || props.secondaryText |
   color: var(--color-text-light);
   max-width: 18ch;
   margin-bottom: var(--space-5);
-  animation: fadeInUp 0.5s ease 0.06s both;
+  animation: fadeInUp var(--motion-enter) var(--ease-out) calc(var(--motion-stagger) * 1) both;
 }
 
 .phero__sub {
@@ -166,12 +166,12 @@ const hasActions = computed(() => Boolean(props.ctaText || props.secondaryText |
   color: var(--color-text-dark-muted);
   line-height: var(--line-height-relaxed);
   max-width: 58ch;
-  animation: fadeInUp 0.5s ease 0.12s both;
+  animation: fadeInUp var(--motion-enter) var(--ease-out) calc(var(--motion-stagger) * 2) both;
 }
 
 .phero__tags {
   margin-top: var(--space-8);
-  animation: fadeInUp 0.5s ease 0.18s both;
+  animation: fadeInUp var(--motion-enter) var(--ease-out) calc(var(--motion-stagger) * 3) both;
 }
 
 .phero__tags .chip {
@@ -185,7 +185,7 @@ const hasActions = computed(() => Boolean(props.ctaText || props.secondaryText |
   flex-wrap: wrap;
   gap: var(--space-4);
   margin-top: var(--space-10);
-  animation: fadeInUp 0.5s ease 0.24s both;
+  animation: fadeInUp var(--motion-enter) var(--ease-out) calc(var(--motion-stagger) * 4) both;
 }
 
 @media (max-width: 640px) {

@@ -14,7 +14,7 @@
 .reveal {
   opacity: 0;
   transform: translateY(16px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition: opacity var(--motion-enter) var(--ease-out), transform var(--motion-enter) var(--ease-out);
 }
 
 .reveal.revealed {
@@ -25,7 +25,7 @@
 .reveal-left {
   opacity: 0;
   transform: translateX(-24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition: opacity var(--motion-enter) var(--ease-out), transform var(--motion-enter) var(--ease-out);
 }
 
 .reveal-left.revealed {
@@ -36,7 +36,7 @@
 .reveal-right {
   opacity: 0;
   transform: translateX(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition: opacity var(--motion-enter) var(--ease-out), transform var(--motion-enter) var(--ease-out);
 }
 
 .reveal-right.revealed {
@@ -47,7 +47,7 @@
 .reveal-scale {
   opacity: 0;
   transform: scale(0.9);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition: opacity var(--motion-enter) var(--ease-out), transform var(--motion-enter) var(--ease-out);
 }
 
 .reveal-scale.revealed {
@@ -59,18 +59,15 @@
 .stagger-children > * {
   opacity: 0;
   transform: translateY(12px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
+  transition: opacity var(--motion-enter) var(--ease-out), transform var(--motion-enter) var(--ease-out);
 }
 
-.stagger-children.revealed > *:nth-child(1) { transition-delay: 0ms; }
-.stagger-children.revealed > *:nth-child(2) { transition-delay: 100ms; }
-.stagger-children.revealed > *:nth-child(3) { transition-delay: 200ms; }
-.stagger-children.revealed > *:nth-child(4) { transition-delay: 300ms; }
-.stagger-children.revealed > *:nth-child(5) { transition-delay: 400ms; }
-.stagger-children.revealed > *:nth-child(6) { transition-delay: 500ms; }
-.stagger-children.revealed > *:nth-child(7) { transition-delay: 600ms; }
-.stagger-children.revealed > *:nth-child(8) { transition-delay: 700ms; }
-.stagger-children.revealed > *:nth-child(9) { transition-delay: 800ms; }
+/* Stagger the first five; the rest arrive with the fifth, so a long list
+   never keeps the reader waiting. */
+.stagger-children.revealed > *:nth-child(2) { transition-delay: calc(var(--motion-stagger) * 1); }
+.stagger-children.revealed > *:nth-child(3) { transition-delay: calc(var(--motion-stagger) * 2); }
+.stagger-children.revealed > *:nth-child(4) { transition-delay: calc(var(--motion-stagger) * 3); }
+.stagger-children.revealed > *:nth-child(n + 5) { transition-delay: calc(var(--motion-stagger) * 4); }
 
 .stagger-children.revealed > * {
   opacity: 1;
@@ -89,7 +86,8 @@
 .first-load .hhero__title,
 .first-load .hhero__sub,
 .first-load .hhero__actions,
-.first-load .hhero__strip {
+.first-load .hhero__strip,
+.first-load .hhero__visual {
   animation: none !important;
 }
 
