@@ -62,8 +62,15 @@ const observeRevealElements = () => {
 // Routes are lazy-loaded, so the landing page's content does not exist when
 // the app mounts. Wait until the first route's component has loaded and
 // rendered, so the first pass sees the real page and its real geometry.
+// Also wait for the web font (briefly): swapping it in reflows the text, which
+// can pull content from just below the fold into view, and anything that
+// enters the viewport that way would otherwise animate in on arrival.
+const fontsSettled = () =>
+  Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise((r) => setTimeout(r, 500))])
+
 router.isReady().then(async () => {
   await nextTick()
+  await fontsSettled()
   revealWhatIsAlreadyVisible()
   observeRevealElements()
 
@@ -72,13 +79,17 @@ router.isReady().then(async () => {
   requestAnimationFrame(() => {
     requestAnimationFrame(() => root.classList.remove('reveal-boot'))
   })
+})
 
-  // Registered after the initial navigation, so this first fires on the
-  // visitor's next page change.
-  const stopListening = router.afterEach(() => {
-    root.classList.remove('first-load')
-    stopListening()
-  })
+// Lift `first-load` on the visitor's first page change. Registered up front
+// (not after isReady) so it cannot be missed; the first call is the initial
+// navigation itself, which is skipped.
+let navigations = 0
+const stopListening = router.afterEach(() => {
+  navigations += 1
+  if (navigations < 2) return
+  root.classList.remove('first-load')
+  stopListening()
 })
 
 // Catch elements Vue Router mounts later. On a route change the incoming page

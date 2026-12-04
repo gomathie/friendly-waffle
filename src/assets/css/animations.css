@@ -88,8 +88,17 @@
 .first-load .hhero__eyebrow,
 .first-load .hhero__title,
 .first-load .hhero__sub,
-.first-load .hhero__actions {
+.first-load .hhero__actions,
+.first-load .hhero__strip {
   animation: none !important;
+}
+
+/* The landing page is lazy-loaded, so Vue treats its first render as an
+   "enter" and would fade it in. Skip that fade on first load too. */
+.first-load .page-enter-active,
+.first-load .page-enter-from {
+  transition: none !important;
+  opacity: 1 !important;
 }
 
 /* ===== Hero Animations ===== */
