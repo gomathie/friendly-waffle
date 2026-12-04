@@ -67,7 +67,7 @@ export const legalDocuments = {
       {
         heading: '4. Google user data',
         body: [
-          'We run an internal publishing workflow for our own social media on a workflow automation tool hosted on our own server. The workflow signs in through Google OAuth as “HiTrace Automation” and connects to one Google account only: a Google Drive account that HiTrace Solutions owns, where we prepare our social media posts. It does not connect to the Google accounts of customers, website visitors or anyone else.',
+          'We run an internal automation workflow, hosted on our own server, to publish our own social media posts. The workflow signs in through Google OAuth as “HiTrace Automation” and connects to one Google account only: a Google Drive account that HiTrace Solutions owns, where we prepare our social media posts. It does not connect to the Google accounts of customers, website visitors or anyone else.',
           'The permission Google grants this connection covers all the files in that Drive account. The workflow uses it only for the files in our publishing folders, to:'
         ],
         list: [
@@ -77,11 +77,11 @@ export const legalDocuments = {
         ],
         after: [
           '<strong>Who receives this data and why.</strong>',
-          '<strong>Our staff</strong> — before a post is published, the workflow sends the image, its caption, its folder name and its planned date to a private internal channel of HiTrace Solutions staff through our own bot, so the post can be approved. A confirmation message is sent after each approval.',
-          '<strong>Our publishing service</strong> — for each approved post, our publishing service receives the caption, a link to the image, the social media channel (such as Instagram or LinkedIn) and the scheduled time, so that it can publish the post publicly on our accounts.',
+          '<strong>Our staff</strong> — before a post is published, the image, its caption, its folder name and its planned date are sent to a private internal channel of HiTrace Solutions staff, so the post can be approved.',
+          '<strong>Our publishing service</strong> — for each approved post, the service we use to schedule social media posts receives the caption, a link to the image, the social media channel and the scheduled time, so that it can publish the post publicly on our accounts.',
           'We do not transfer Google user data to anyone else, except where the law requires it. The images and captions are created by us to be published, and once published they are public.',
           '<strong>Public image links.</strong> When a post is approved, anyone who has the image’s link can view the image. This sharing stays in place after the post is published, until we remove it.',
-          '<strong>Storage and retention.</strong> The original files stay in our Google Drive. Our automation server keeps a record of each workflow run, which can include captions, file IDs and images, and deletes these records automatically after 14 days. Approval messages stay in our private internal channel, and our publishing service keeps a history of published posts, until we delete them. Published posts stay on our social media accounts until we remove them.',
+          '<strong>Storage and retention.</strong> The original files stay in our Google Drive. Our automation server keeps a record of each workflow run, which can include captions, file IDs and images, and deletes these records automatically after 14 days. Approval messages stay in our internal channel, and our publishing service keeps a history of published posts, until we delete them. Published posts stay on our social media accounts until we remove them.',
           'We do not use Google user data for advertising, and we do not sell it.',
           `HiTrace Solutions' use and transfer of information received from Google APIs will adhere to the ${ext('https://developers.google.com/terms/api-services-user-data-policy', 'Google API Services User Data Policy')}, including the Limited Use requirements.`,
           `<strong>Revoking access and deleting data.</strong> Access granted to an app through a Google account can be removed at any time at ${ext('https://myaccount.google.com/permissions', 'myaccount.google.com/permissions')}: choose the app (“HiTrace Automation”), then remove its access. Removing access stops any further use, but it does not delete data that has already been copied. To ask us to delete data we hold that came from Google — including workflow records, approval messages and publishing history — email ${mail(PRIVACY_EMAIL)}.`
@@ -257,15 +257,15 @@ export const legalDocuments = {
         list: [
           'reads the image and caption our team has placed in a publishing folder in our Google Drive;',
           'sends them, with the folder name and planned date, to a private internal channel of HiTrace Solutions staff for approval;',
-          'when a post is approved, sets the image’s sharing to “Anyone with the link” and sends the caption, image link, channel and scheduled time to our publishing service;',
-          'lets our publishing service publish the post on our Instagram or LinkedIn account at the scheduled time;',
+          'when a post is approved, sets the image’s sharing to “Anyone with the link” and sends the caption, image link, channel and scheduled time to our social media publishing service;',
+          'lets that service publish the post on our social media accounts at the scheduled time;',
           'moves the files between workflow folders so we can see which posts are waiting, approved or published.'
         ]
       },
       {
         heading: 'Google data it uses',
         body: [
-          'HiTrace Automation uses Google Drive access only for the files in our own publishing folders: to read images and captions, to move files between folders, and to change sharing so our publishing service can publish approved posts. It does not use Google user data for advertising, and it does not sell it.',
+          'HiTrace Automation uses Google Drive access only for the files in our own publishing folders: to read images and captions, to move files between folders, and to change sharing so approved posts can be published. It does not use Google user data for advertising, and it does not sell it.',
           `HiTrace Solutions' use and transfer of information received from Google APIs will adhere to the ${ext('https://developers.google.com/terms/api-services-user-data-policy', 'Google API Services User Data Policy')}, including the Limited Use requirements.`,
           'Who receives the data, how long it is kept and how to ask for deletion are set out in section 4 of our <a href="/privacy-policy">Privacy Policy</a>.'
         ]

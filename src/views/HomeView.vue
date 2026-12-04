@@ -22,17 +22,10 @@
             <router-link to="/businesses" class="btn btn--primary btn--lg">Explore Our Businesses</router-link>
             <router-link to="/contact" class="btn btn--secondary btn--lg">Talk to Us</router-link>
           </div>
-
-          <ul class="hhero__strip">
-            <li v-for="business in businesses" :key="business.id" :class="`accent-${business.accent}`">
-              <span class="hhero__dot" aria-hidden="true"></span>
-              {{ business.name }}
-            </li>
-          </ul>
         </div>
 
         <div class="hhero__visual">
-          <EcosystemGraphic />
+          <HeroScene />
         </div>
       </div>
     </section>
@@ -197,7 +190,7 @@
 <script setup>
 import { ref, onBeforeUnmount } from 'vue'
 import { ArrowRight } from 'lucide-vue-next'
-import EcosystemGraphic from '../components/common/EcosystemGraphic.vue'
+import HeroScene from '../components/common/HeroScene.vue'
 import EcosystemDiagram from '../components/common/EcosystemDiagram.vue'
 import BusinessCard from '../components/common/BusinessCard.vue'
 import TransformationFlow from '../components/common/TransformationFlow.vue'
@@ -330,32 +323,6 @@ onBeforeUnmount(() => applyParallax.cancel())
   flex-wrap: wrap;
   gap: var(--space-4);
   animation: fadeInUp var(--motion-enter) var(--ease-out) calc(var(--motion-stagger) * 3) both;
-}
-
-.hhero__strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3) var(--space-6);
-  margin-top: var(--space-12);
-  padding-top: var(--space-6);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  animation: fadeInUp var(--motion-enter) var(--ease-out) calc(var(--motion-stagger) * 4) both;
-}
-
-.hhero__strip li {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-dark-muted);
-}
-
-.hhero__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: var(--radius-full);
-  background: var(--accent);
 }
 
 .hhero__visual {
@@ -576,11 +543,6 @@ onBeforeUnmount(() => applyParallax.cancel())
 
   .hhero__actions .btn {
     width: 100%;
-  }
-
-  .hhero__strip {
-    margin-top: var(--space-8);
-    gap: var(--space-2) var(--space-4);
   }
 
   /* The graphic stays on mobile — it is the fastest way to read what the

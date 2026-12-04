@@ -14,6 +14,9 @@ import {
  * `headline`    - the one-line statement on the business's profile page.
  * `need`        - how a visitor would describe needing it (the /businesses chooser).
  * `route`       - the in-site profile page for the business.
+ * `scene`       - how the business appears in the homepage hero scene: 'road'
+ *                 (a vehicle on the street), 'shop', 'studio' or 'roadmap'.
+ *                 Anything else, or nothing, gets a generic building.
  *
  * HiTrace Digital and HiTrace Consulting currently live on this site. When a
  * dedicated domain is registered for either of them, set `externalUrl` here and
@@ -26,6 +29,7 @@ export const businesses = [
     discipline: 'Telematics & Fleet Intelligence',
     headline: 'The telematics business of the company.',
     need: 'I need to see where my vehicles, drivers and assets are',
+    scene: 'road',
     accent: 'blue',
     icon: Satellite,
     summary:
@@ -55,6 +59,7 @@ export const businesses = [
     discipline: 'Bookkeeping for Small Businesses',
     headline: 'The small-business bookkeeping product of the company.',
     need: 'I need a simple daily record of my sales, spending and who owes me',
+    scene: 'shop',
     accent: 'violet',
     icon: BookOpen,
     summary:
@@ -83,6 +88,7 @@ export const businesses = [
     discipline: 'Digital Experiences & Creative Solutions',
     headline: 'The creative and digital experience business of the company.',
     need: 'I need a brand, a website or a digital campaign',
+    scene: 'studio',
     accent: 'amber',
     icon: Palette,
     summary:
@@ -113,6 +119,7 @@ export const businesses = [
     discipline: 'Technology Consulting & Digital Transformation',
     headline: 'The transformation arm of the company.',
     need: 'I need to decide what technology to build, buy or integrate',
+    scene: 'roadmap',
     accent: 'teal',
     icon: Compass,
     summary:
