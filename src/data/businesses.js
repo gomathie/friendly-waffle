@@ -1,6 +1,7 @@
 import {
   Satellite, Radar, MapPin, Fuel, ShieldCheck, Video, Package, Gauge,
-  Database, Wallet, Users, Boxes, Workflow, BarChart3, Layers,
+  Wallet, Users, Workflow, BarChart3, Layers,
+  BookOpen, ShoppingCart, Smartphone, Receipt, WifiOff,
   Palette, Monitor, Megaphone, PenTool, Search, Share2,
   Compass, Network, Cloud, Plug, Brain, LineChart, ClipboardCheck, Blocks
 } from 'lucide-vue-next'
@@ -10,6 +11,8 @@ import {
  * to the nav, the footer, the homepage grid and the architecture diagram.
  *
  * `externalUrl` - when set, the card CTA leaves the corporate site.
+ * `headline`    - the one-line statement on the business's profile page.
+ * `need`        - how a visitor would describe needing it (the /businesses chooser).
  * `route`       - the in-site profile page for the business.
  *
  * HiTrace Digital and HiTrace Consulting currently live on this site. When a
@@ -21,6 +24,8 @@ export const businesses = [
     id: 'onegps-africa',
     name: 'OneGPS Africa',
     discipline: 'Telematics & Fleet Intelligence',
+    headline: 'The telematics business of the company.',
+    need: 'I need to see where my vehicles, drivers and assets are',
     accent: 'blue',
     icon: Satellite,
     summary:
@@ -45,35 +50,39 @@ export const businesses = [
     ]
   },
   {
-    id: 'dekaerp',
-    name: 'DekaERP',
-    discipline: 'Enterprise Business Management Software',
+    id: 'azaria',
+    name: 'Azaria',
+    discipline: 'Bookkeeping for Small Businesses',
+    headline: 'The small-business bookkeeping product of the company.',
+    need: 'I need a simple daily record of my sales, spending and who owes me',
     accent: 'violet',
-    icon: Database,
+    icon: BookOpen,
     summary:
-      'Powerful business management software designed to help organizations manage their operations, people, processes and growth.',
+      'Simple daily bookkeeping for traders and small shops: record what you sell and spend, see the money you have, and know who owes you.',
     longSummary:
-      'DekaERP is the enterprise software business in the HiTrace Solutions ecosystem. It brings finance, people, inventory and operations into one system, so the whole organization works from the same numbers.',
+      'Azaria is the bookkeeping product in the HiTrace Solutions ecosystem. It is built for the phone already in a trader’s hand: record a sale or an expense in a few taps, and see cash, Mobile Money and customer debts without learning accounting first.',
     relationship: 'Part of the HiTrace Solutions ecosystem',
-    route: '/businesses/dekaerp',
-    externalUrl: 'https://dekaerp.com',
-    ctaLabel: 'Explore DekaERP',
-    tags: ['ERP', 'Business Management', 'Finance', 'HR', 'Inventory', 'Operations', 'Reporting', 'Workflow'],
+    route: '/businesses/azaria',
+    externalUrl: 'https://azariabooks.com',
+    ctaLabel: 'Visit Azaria',
+    tags: ['Daily Sales', 'Expenses', 'Cash & Mobile Money', 'Customer Debts', 'Invoices & Receipts', 'Reports', 'Works Offline', 'English & French'],
     capabilities: [
-      { icon: Layers, title: 'ERP', description: 'A single platform across the functions that run the business.' },
-      { icon: Blocks, title: 'Business Management', description: 'Structure for the day-to-day work of departments and teams.' },
-      { icon: Wallet, title: 'Finance', description: 'Accounts, invoicing, payments and financial control.' },
-      { icon: Users, title: 'HR', description: 'People records, payroll inputs and organizational structure.' },
-      { icon: Boxes, title: 'Inventory', description: 'Stock levels, movement and valuation across locations.' },
-      { icon: Workflow, title: 'Operations', description: 'Orders, procurement and the processes that move work forward.' },
-      { icon: BarChart3, title: 'Reporting', description: 'Operational and management reporting from live data.' },
-      { icon: ClipboardCheck, title: 'Workflow', description: 'Approvals and business rules applied consistently.' }
+      { icon: ShoppingCart, title: 'Daily Sales', description: 'Record a sale in a few taps, paid now to Cash or Mobile Money, or owed by a customer.' },
+      { icon: Wallet, title: 'Expenses', description: 'Everyday spending kept apart from goods bought to resell.' },
+      { icon: Smartphone, title: 'Cash & Mobile Money', description: 'See the money in each account, and move money between them.' },
+      { icon: Users, title: 'Customer Debts', description: 'Know who owes the business, and how much; later payments clear the oldest debt first.' },
+      { icon: Receipt, title: 'Invoices & Receipts', description: 'PDF invoices and receipts made from the sales and payments already recorded.' },
+      { icon: BarChart3, title: 'Reports', description: 'Today, this week or this month at a glance, with CSV downloads for any date range.' },
+      { icon: WifiOff, title: 'Works Offline', description: 'Keep recording sales and expenses with no connection, then sync when it returns.' },
+      { icon: ShieldCheck, title: 'Staff & Control', description: 'Staff record sales and expenses; only the owner or an admin can correct or reverse entries.' }
     ]
   },
   {
     id: 'hitrace-digital',
     name: 'HiTrace Digital',
     discipline: 'Digital Experiences & Creative Solutions',
+    headline: 'The creative and digital experience business of the company.',
+    need: 'I need a brand, a website or a digital campaign',
     accent: 'amber',
     icon: Palette,
     summary:
@@ -102,6 +111,8 @@ export const businesses = [
     id: 'hitrace-consulting',
     name: 'HiTrace Consulting',
     discipline: 'Technology Consulting & Digital Transformation',
+    headline: 'The transformation arm of the company.',
+    need: 'I need to decide what technology to build, buy or integrate',
     accent: 'teal',
     icon: Compass,
     summary:
@@ -156,7 +167,7 @@ export const serviceGroups = [
     description: 'The systems that run the operation.',
     intent:
       'Most operational pain is not a people problem. It is data trapped in one system, a process held together by spreadsheets, or infrastructure that was sized for a smaller company. This is the work of fixing that.',
-    deliveredBy: ['dekaerp', 'onegps-africa', 'hitrace-consulting'],
+    deliveredBy: ['onegps-africa', 'hitrace-consulting'],
     items: [
       { name: 'Software', description: 'Business applications built around a specific operation, rather than a template bent into shape.' },
       { name: 'Cloud', description: 'Hosting, environments and infrastructure sized to what the workload actually needs.' },
@@ -248,12 +259,12 @@ export const industries = [
     accent: 'teal'
   },
   {
-    title: 'Distribution & Wholesale',
-    icon: Boxes,
-    description: 'Coordinate stock, orders, finance and delivery workflows with systems built around the way work moves.',
-    services: ['ERP', 'Inventory', 'Workflow', 'Operational reporting'],
-    route: '/businesses/dekaerp',
-    cta: 'Explore business software',
+    title: 'Retail & Small Traders',
+    icon: ShoppingCart,
+    description: 'Give traders, shops and service businesses a clear daily record of sales, spending, cash and customer debts.',
+    services: ['Daily bookkeeping', 'Cash & Mobile Money', 'Customer debts', 'Simple reports'],
+    route: '/businesses/azaria',
+    cta: 'Explore Azaria',
     accent: 'violet'
   },
   {

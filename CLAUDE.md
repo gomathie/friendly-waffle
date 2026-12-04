@@ -14,9 +14,9 @@ about ten seconds of landing:
                            |
      +---------------------+---------------------+
      |                     |                     |
-ONEGPS AFRICA          DEKAERP            HITRACE DIGITAL
-Telematics &          Enterprise          Digital Experiences
-Fleet Intelligence     Software              & Creative
+ONEGPS AFRICA           AZARIA            HITRACE DIGITAL
+Telematics &         Bookkeeping for       Digital Experiences
+Fleet Intelligence  Small Businesses          & Creative
      |                     |                     |
      +---------------------+---------------------+
                            |
@@ -54,9 +54,13 @@ The one pre-existing claim in use is "more than 15 years" of vehicle tracking wo
 carried over from the old site and framed on `/about` as the group's telematics roots,
 now OneGPS Africa's.
 
-**OneGPS Africa and DekaERP are independent businesses**, not features of HiTrace
+**OneGPS Africa and Azaria are independent businesses**, not features of HiTrace
 Solutions. Describe them as "A HiTrace Solutions company" / "Part of the HiTrace
-Solutions ecosystem" and link out to `https://onegps.africa` and `https://dekaerp.com`.
+Solutions ecosystem" and link out to `https://onegps.africa` and `https://azariabooks.com`.
+
+**DekaERP is no longer part of HiTrace Solutions** (it moved away in December 2026).
+Do not mention it or describe the company as an "enterprise software" / ERP provider;
+the phrase is "business software". `/businesses/dekaerp` redirects to `/businesses`.
 
 **HiTrace Consulting is strategic and enterprise-facing; HiTrace Digital is creative.**
 Consulting answers "what technology should we run, and in what order?"; Digital answers

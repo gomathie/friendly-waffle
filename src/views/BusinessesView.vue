@@ -21,7 +21,7 @@
         <div class="section-header reveal">
           <h2 id="structure-title">How the businesses fit together</h2>
           <p>
-            OneGPS Africa, DekaERP and HiTrace Digital deliver. HiTrace Consulting sets direction
+            OneGPS Africa, Azaria and HiTrace Digital deliver. HiTrace Consulting sets direction
             and connects the parts — including systems we did not build.
           </p>
         </div>
@@ -60,12 +60,8 @@ import EcosystemDiagram from '../components/common/EcosystemDiagram.vue'
 import FinalCta from '../components/common/FinalCta.vue'
 import { businesses } from '../data/businesses.js'
 
-const chooser = [
-  { need: 'I need to see where my vehicles, drivers and assets are', business: 'OneGPS Africa', route: '/businesses/onegps-africa', accent: 'blue' },
-  { need: 'I need one system for finance, stock, people and operations', business: 'DekaERP', route: '/businesses/dekaerp', accent: 'violet' },
-  { need: 'I need a brand, a website or a digital campaign', business: 'HiTrace Digital', route: '/businesses/hitrace-digital', accent: 'amber' },
-  { need: 'I need to decide what technology to build, buy or integrate', business: 'HiTrace Consulting', route: '/consulting', accent: 'teal' }
-]
+// Derived from the business data, so a new business appears here without a second edit.
+const chooser = businesses.map((b) => ({ need: b.need, business: b.name, route: b.route, accent: b.accent }))
 </script>
 
 <style scoped>

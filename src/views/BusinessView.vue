@@ -132,14 +132,7 @@ const siblings = computed(() =>
   businesses.filter((b) => b.id !== route.params.id)
 )
 
-const headlines = {
-  'onegps-africa': 'The telematics business of the company.',
-  dekaerp: 'The enterprise software business of the company.',
-  'hitrace-digital': 'The creative and digital experience business of the company.',
-  'hitrace-consulting': 'The transformation arm of the company.'
-}
-
-const headline = computed(() => headlines[route.params.id] || '')
+const headline = computed(() => business.value?.headline || '')
 const prettyUrl = computed(() =>
   business.value?.externalUrl ? business.value.externalUrl.replace(/^https?:\/\//, '') : ''
 )

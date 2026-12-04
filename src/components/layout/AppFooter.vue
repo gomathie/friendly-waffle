@@ -70,7 +70,7 @@
       <div class="container footer__bottom-inner">
         <p>&copy; {{ currentYear }} {{ brand.name }}. All rights reserved.</p>
         <p class="footer__ecosystem">
-          OneGPS Africa and DekaERP are part of the {{ brand.name }} technology ecosystem.
+          {{ independentBusinesses }} {{ independentCount > 1 ? 'are' : 'is' }} part of the {{ brand.name }} technology ecosystem.
         </p>
       </div>
     </div>
@@ -81,6 +81,12 @@
 import { MapPin, Phone, Mail } from 'lucide-vue-next'
 import { businesses } from '../../data/businesses.js'
 import { brand, contact, socials } from '../../data/site.js'
+
+// The businesses with their own websites, named from the data: "A and B", "A, B and C".
+const separate = businesses.filter((b) => b.externalUrl).map((b) => b.name)
+const independentCount = separate.length
+const independentBusinesses =
+  separate.length > 1 ? `${separate.slice(0, -1).join(', ')} and ${separate.at(-1)}` : separate[0] || ''
 
 const currentYear = new Date().getFullYear()
 

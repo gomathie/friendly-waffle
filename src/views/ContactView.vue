@@ -3,7 +3,7 @@
     <HeroSection
       eyebrow="Contact"
       title="Let's build what comes next."
-      subtitle="Whether you need technology, digital experiences, enterprise software or transformation expertise, we're ready to help."
+      subtitle="Whether you need technology, digital experiences, business software or transformation expertise, we're ready to help."
       compact
     />
 
@@ -113,7 +113,7 @@ import { businesses, interestAreas, isExternal } from '../data/businesses.js'
 
 const route = useRoute()
 
-// /contact?interest=DekaERP preselects the matching option in the form
+// /contact?interest=Azaria preselects the matching option in the form
 const defaultInterest = computed(() => {
   const requested = String(route.query.interest || '').trim().toLowerCase()
   if (!requested) return ''

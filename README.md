@@ -1,11 +1,11 @@
 # HiTrace Solutions — corporate website
 
 The corporate site for HiTrace Solutions, the technology company behind **OneGPS Africa**
-(telematics), **DekaERP** (enterprise software), **HiTrace Digital** (digital experiences
+(telematics), **Azaria** (small-business bookkeeping), **HiTrace Digital** (digital experiences
 and creative) and **HiTrace Consulting** (technology consulting and transformation).
 
 This site is a gateway and brand hub, not a product catalogue. Telematics product detail
-lives with OneGPS Africa; ERP detail lives with DekaERP.
+lives with OneGPS Africa; bookkeeping detail lives with Azaria.
 
 ## Stack
 

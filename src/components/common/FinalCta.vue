@@ -22,7 +22,7 @@ defineProps({
   description: {
     type: String,
     default:
-      "Whether you need technology, digital experiences, enterprise software or transformation expertise, we're ready to help."
+      "Whether you need technology, digital experiences, business software or transformation expertise, we're ready to help."
   }
 })
 </script>

@@ -170,7 +170,7 @@
               world.
             </p>
             <p class="lead about-split__lead">
-              Our ecosystem brings together specialized businesses across telematics, enterprise
+              Our ecosystem brings together specialized businesses across telematics, business
               software, digital experiences and technology consulting.
             </p>
             <router-link to="/about" class="btn btn--outline">Read about the company</router-link>

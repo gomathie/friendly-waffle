@@ -35,7 +35,7 @@ export const legalDocuments = {
         heading: '1. Who we are',
         body: [
           `${LEGAL_NAME} (“HiTrace Solutions”, “we”, “us”, “our”) is a technology company based in Kasoa, Ghana. Our office is on ${contact.address.street}, ${contact.address.locality}, ${contact.address.country}.`,
-          `Through our businesses we provide telematics and GPS fleet tracking (through OneGPS Africa, ${ext('https://onegps.africa', 'onegps.africa')}), enterprise software, IoT and digital transformation services.`,
+          `Through our businesses we provide telematics and GPS fleet tracking (through OneGPS Africa, ${ext('https://onegps.africa', 'onegps.africa')}), business software (through Azaria, ${ext('https://azariabooks.com', 'azariabooks.com')}), IoT and digital transformation services.`,
           `This policy explains how we handle personal information through this website (${domain}), our services and platforms, and our internal tools. For privacy questions and requests, including deletion requests, email ${mail(PRIVACY_EMAIL)}.`
         ]
       },
@@ -201,8 +201,8 @@ export const legalDocuments = {
       {
         heading: '6. Our services',
         body: [
-          'Our services — including fleet tracking, enterprise software, digital and consulting work — are provided under separate agreements with each customer. If one of those agreements conflicts with these terms, the agreement applies.',
-          'OneGPS Africa and DekaERP operate their own websites and products, and their own terms apply to them.'
+          'Our services — including fleet tracking, business software, digital and consulting work — are provided under separate agreements with each customer. If one of those agreements conflicts with these terms, the agreement applies.',
+          'OneGPS Africa and Azaria operate their own websites and products, and their own terms apply to them.'
         ]
       },
       {

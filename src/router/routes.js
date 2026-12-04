@@ -24,7 +24,7 @@ export const routes = [
     meta: {
       title: 'HiTrace Solutions | Technology That Moves Businesses Forward',
       description:
-        'HiTrace Solutions builds technology businesses and solutions across telematics, enterprise software, digital experiences, IoT and digital transformation.'
+        'HiTrace Solutions builds technology businesses and solutions across telematics, business software, digital experiences, IoT and digital transformation.'
     }
   },
   {
@@ -34,7 +34,7 @@ export const routes = [
     meta: {
       title: 'About | HiTrace Solutions',
       description:
-        'HiTrace Solutions is a technology company building specialized businesses across telematics, enterprise software, digital experiences and technology consulting.'
+        'HiTrace Solutions is a technology company building specialized businesses across telematics, business software, digital experiences and technology consulting.'
     }
   },
   {
@@ -44,7 +44,7 @@ export const routes = [
     meta: {
       title: 'Our Businesses | HiTrace Solutions',
       description:
-        'OneGPS Africa, DekaERP, HiTrace Digital and HiTrace Consulting - specialized technology businesses from HiTrace Solutions.'
+        'OneGPS Africa, Azaria, HiTrace Digital and HiTrace Consulting - specialized technology businesses from HiTrace Solutions.'
     }
   },
   // Consulting has a full page of its own; keep the businesses URL pointing at it.
@@ -92,7 +92,7 @@ export const routes = [
     meta: {
       title: 'Contact | HiTrace Solutions',
       description:
-        'Talk to HiTrace Solutions about technology, enterprise software, digital experiences or digital transformation. Offices in Kasoa, Ghana.'
+        'Talk to HiTrace Solutions about technology, business software, digital experiences or digital transformation. Offices in Kasoa, Ghana.'
     }
   },
   {
@@ -159,6 +159,8 @@ export const routes = [
   { path: '/driver-behavior-monitoring', redirect: '/businesses/onegps-africa' },
   { path: '/smart-farming', redirect: '/businesses/onegps-africa' },
   { path: '/onegps-africa', redirect: '/businesses/onegps-africa' },
+  // DekaERP has left the HiTrace Solutions ecosystem; send its old profile URL to the overview.
+  { path: '/businesses/dekaerp', redirect: '/businesses' },
   { path: '/pricing', redirect: '/businesses/onegps-africa' },
   { path: '/iot-and-smart-homes', redirect: '/consulting' },
   { path: '/web-services', redirect: '/businesses/hitrace-digital' },

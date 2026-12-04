@@ -14,7 +14,7 @@
             <p class="eyebrow">Who we are</p>
             <h2 id="who-title" class="who__title">Specialized businesses, not a single product.</h2>
             <p class="lead who__p">
-              Our ecosystem brings together specialized businesses across telematics, enterprise
+              Our ecosystem brings together specialized businesses across telematics, business
               software, digital experiences and technology consulting. Each has its own focus,
               its own team and its own customers.
             </p>
@@ -40,7 +40,7 @@
               <Building2 :size="18" aria-hidden="true" />
               <div>
                 <strong>Specialized businesses</strong>
-                <span>Telematics, enterprise software, digital experiences and consulting</span>
+                <span>Telematics, business software, digital experiences and consulting</span>
               </div>
             </li>
             <li>
