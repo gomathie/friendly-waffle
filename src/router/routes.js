@@ -116,15 +116,17 @@ export const routes = [
     }
   },
   {
-    path: '/privacy',
+    path: '/privacy-policy',
     name: 'Privacy',
     component: () => import('../views/LegalView.vue'),
     meta: {
       document: 'privacy',
       title: 'Privacy Policy | HiTrace Solutions',
-      description: 'How HiTrace Solutions handles information collected through this website.'
+      description:
+        'How HiTrace Solutions collects, uses, shares and protects personal information, including Google user data, and how to exercise your rights.'
     }
   },
+  { path: '/privacy', redirect: '/privacy-policy' },
   {
     path: '/terms',
     name: 'Terms',

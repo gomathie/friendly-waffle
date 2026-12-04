@@ -17,7 +17,7 @@
           <p id="consent-body" class="consent__body">
             We would like to set analytics cookies to understand how visitors use this site.
             They are optional — decline and nothing beyond what the site needs to work is stored.
-            See our <router-link to="/privacy">Privacy Policy</router-link>.
+            See our <router-link to="/privacy-policy">Privacy Policy</router-link>.
           </p>
         </div>
 

@@ -41,7 +41,7 @@
             <li><router-link to="/industries">Industries</router-link></li>
             <li><router-link to="/contact">Contact</router-link></li>
             <li><router-link to="/careers">Careers</router-link></li>
-            <li><router-link to="/privacy">Privacy Policy</router-link></li>
+            <li><router-link to="/privacy-policy">Privacy Policy</router-link></li>
             <li><router-link to="/terms">Terms</router-link></li>
           </ul>
         </nav>

@@ -1,0 +1,191 @@
+import { contact, SITE_URL } from './site.js'
+
+/**
+ * Legal documents rendered by LegalView.
+ *
+ * Paragraphs and list items are trusted, static HTML written here (links,
+ * <strong> and <code> only) — never put user input in this file.
+ *
+ * Unconfirmed facts are NOT written into this file as placeholders. They are
+ * tracked in docs/privacy-policy-review.md until the right person confirms
+ * them. Legal/compliance review is required before the text is published.
+ */
+
+const ext = (href, label) =>
+  `<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`
+
+const mail = (address) => `<a href="mailto:${address}">${address}</a>`
+
+/** Dedicated address for privacy and deletion requests, as supplied for this policy. */
+export const PRIVACY_EMAIL = 'hitracetechnologies@gmail.com'
+
+/** Legal entity name used in the policy. The brand name stays in site.js. */
+const LEGAL_NAME = 'HiTrace Solutions Ltd'
+
+const domain = SITE_URL.replace(/^https?:\/\//, '')
+
+export const legalDocuments = {
+  privacy: {
+    eyebrow: 'Legal',
+    title: 'Privacy Policy',
+    lastUpdated: '4 December 2026',
+    intro: 'How HiTrace Solutions collects, uses, shares and protects personal information.',
+    sections: [
+      {
+        heading: '1. Who we are',
+        body: [
+          `${LEGAL_NAME} (“HiTrace Solutions”, “we”, “us”, “our”) is a technology company based in Kasoa, Ghana. Our office is on ${contact.address.street}, ${contact.address.locality}, ${contact.address.country}.`,
+          `Through our businesses we provide telematics and GPS fleet tracking (through OneGPS Africa, ${ext('https://onegps.africa', 'onegps.africa')}), enterprise software, IoT and digital transformation services.`,
+          `This policy explains how we handle personal information through this website (${domain}), our services and platforms, and our internal tools. For privacy questions and requests, including deletion requests, email ${mail(PRIVACY_EMAIL)}.`
+        ]
+      },
+      {
+        heading: '2. Information we collect',
+        body: ['Depending on how you deal with us, we may collect:'],
+        list: [
+          '<strong>Contact details you send us</strong> — your name, email address, phone number and company, and anything you include in your message, when you email, call or message us.',
+          '<strong>Account and usage data for our platforms</strong> — login details for the people our customers give access to, and information about how our platforms are used, such as access times and the features used.',
+          '<strong>Vehicle and device data</strong> — for business customers who use our fleet services, data from tracking devices fitted to their vehicles and equipment, such as GPS location, speed, fuel levels and sensor readings. This data can relate to the drivers and operators of those vehicles.',
+          '<strong>Website analytics</strong> — information about how visitors use this website, collected through Google Analytics as described in section 8.'
+        ]
+      },
+      {
+        heading: '3. How we use information',
+        body: ['We use the information we collect to:'],
+        list: [
+          'provide, operate and support our services;',
+          'provide fleet tracking and related services to our business customers;',
+          'reply to enquiries and communicate with customers;',
+          'improve our products, services and this website;',
+          'meet our legal obligations.'
+        ],
+        after: [
+          '<strong>We do not sell personal data.</strong>',
+          'For fleet services, we handle location, speed, fuel and sensor readings to provide the services our business customers have contracted us for. The fleet customer — usually the driver’s employer or the vehicle owner — decides which vehicles and devices are tracked and how the data is used.'
+        ]
+      },
+      {
+        heading: '4. Google user data',
+        body: [
+          'We use a workflow automation tool, to run a company-managed publishing workflow for our own social media. The workflow connects through Google OAuth to the Google Drive of a Google account that HiTrace Solutions owns. It does not access the Google accounts or Drive files of customers, website visitors or anyone else.',
+          'Through that connection, the workflow:'
+        ],
+        list: [
+          'reads the images and captions we have prepared for our social media posts, and the file details it needs to handle them, such as file names and folder locations;',
+          'moves files between the folders that make up the workflow;',
+          'changes the sharing settings of the files being published, so that our publishing service can retrieve and publish approved posts.'
+        ],
+        after: [
+          '<strong>Who receives this data and why.</strong> Our publishing service receives the images and captions of approved posts, so it can publish them to our social media accounts. We do not transfer Google user data to anyone else, except where the law requires it.',
+          '<strong>Storage and retention.</strong> The files stay in our Google Drive. Our automation server may keep a temporary record of each workflow run, which can include file details and captions; we keep these records only as long as we need them to run and troubleshoot the workflow, and then delete them. Content published through our publishing service stays on our social media accounts until we remove it.',
+          'We do not use Google user data for advertising, and we do not sell it.',
+          `HiTrace Solutions' use and transfer of information received from Google APIs will adhere to the ${ext('https://developers.google.com/terms/api-services-user-data-policy', 'Google API Services User Data Policy')}, including the Limited Use requirements.`,
+          `<strong>Revoking access and deleting data.</strong> Anyone who has granted access to a Google account can remove it at any time at ${ext('https://myaccount.google.com/permissions', 'myaccount.google.com/permissions')}: choose the app, then remove its access. Removing access stops further use but does not delete data already retained. To ask us to delete data we hold that came from Google, email ${mail(PRIVACY_EMAIL)}.`
+        ]
+      },
+      {
+        heading: '5. Sharing',
+        body: ['We share personal information only:'],
+        list: [
+          'with service providers that help us operate — for website hosting and delivery, messaging, social media scheduling and mapping — and only as much as they need to do that work for us;',
+          'with the business customer a piece of fleet data belongs to;',
+          'with authorities, when the law requires it.'
+        ],
+        after: ['We do not sell personal data, and we do not let our service providers use it for their own purposes.']
+      },
+      {
+        heading: '6. Data storage, security and retention',
+        body: [
+          'We use reasonable technical and organisational safeguards to protect personal information against loss, misuse and unauthorised access, and we limit access to the people and providers who need it.',
+          'We keep personal information only as long as we need it for the purpose it was collected for — for example, for the length of a customer contract and any period after it agreed with the customer — or for as long as the law requires.'
+        ]
+      },
+      {
+        heading: '7. Your rights',
+        body: ['Under Ghana’s Data Protection Act, 2012 (Act 843), you can:'],
+        list: [
+          '<strong>ask for access</strong> — to be told whether we hold personal information about you, and to receive a copy of it;',
+          '<strong>ask for correction</strong> — of information that is inaccurate, out of date, incomplete or misleading;',
+          '<strong>ask for deletion</strong> — of information we no longer have a lawful reason to keep;',
+          '<strong>object</strong> — to processing that causes, or is likely to cause, you unwarranted damage or distress, and to the use of your information for direct marketing.'
+        ],
+        after: [
+          `To make a request, email ${mail(PRIVACY_EMAIL)}. Tell us what you are asking for and how we can reach you. We will need to confirm your identity before we act. The Act allows some requests to be limited or refused — for example, where we must keep information by law, or where answering would reveal information about someone else. If that applies, we will tell you why.`,
+          'If you are a driver or operator of a vehicle tracked through our fleet services, your employer or the fleet operator usually decides how that data is used, so please raise your request with them first. If you are not sure who to ask, email us and we will help route your request.',
+          `If you are not satisfied with how we handle your request, you can complain to the ${ext('https://dpc.gov.gh/for-individuals/', 'Data Protection Commission of Ghana')}.`
+        ]
+      },
+      {
+        heading: '8. Cookies and similar technologies',
+        body: ['This website uses the following:'],
+        list: [
+          '<strong>Google Analytics.</strong> Loaded on every page to help us understand how visitors use the site. It sets cookies in your browser — named <code>_ga</code> and <code>_ga_</code> followed by an identifier — and sends Google information about your visit, such as the pages you view, your browser and device type, and your approximate location.',
+          '<strong>Google Fonts.</strong> Our fonts load from Google’s servers, so your browser sends Google your IP address when a page loads.',
+          '<strong>Google Maps.</strong> Our contact page includes an embedded Google Map. Loading it sends a request to Google, which may set its own cookies.',
+          '<strong>Contact form.</strong> The form on our contact page does not send your details to us or to any other service. It opens your own email app with the message ready for you to review and send.'
+        ],
+        after: [
+          'The website does not need any cookies of its own in order to work.',
+          `You can block or delete cookies in your browser settings, and you can stop Google Analytics from collecting data about you with the ${ext('https://tools.google.com/dlpage/gaoptout', 'Google Analytics opt-out browser add-on')}. Blocking these cookies does not stop the website from working. How Google uses this data is described in ${ext('https://policies.google.com/privacy', 'Google’s Privacy Policy')}.`
+        ]
+      },
+      {
+        heading: '9. Children',
+        body: [
+          'Our services are not directed at children under 18, and we do not knowingly collect personal information from them. If you believe a child has sent us personal information, contact us and we will delete it.'
+        ]
+      },
+      {
+        heading: '10. Changes to this policy and contact details',
+        body: [
+          'We may update this policy from time to time. When we do, we will change the “Last updated” date at the top of this page.',
+          `For questions about this policy, or to make a privacy or deletion request, email ${mail(PRIVACY_EMAIL)}. You can also write to us at ${LEGAL_NAME}, ${contact.address.street}, ${contact.address.locality}, ${contact.address.country}.`
+        ]
+      }
+    ]
+  },
+  terms: {
+    eyebrow: 'Legal',
+    title: 'Terms of Use',
+    lastUpdated: '4 December 2026',
+    intro: `The terms on which this website is made available by HiTrace Solutions.`,
+    sections: [
+      {
+        heading: 'Using this website',
+        body: [
+          `This website (${domain}) is provided by ${LEGAL_NAME} for general information about the company and its businesses. By using it you agree to these terms.`
+        ]
+      },
+      {
+        heading: 'Content',
+        body: [
+          `The text, graphics, logos and design of this website belong to HiTrace Solutions or are used with permission. You may view and share pages, but you may not reproduce the content commercially without written consent.`
+        ]
+      },
+      {
+        heading: 'Accuracy',
+        body: [
+          'We keep the information on this site current, but it is provided for general guidance and does not form an offer, a quotation or professional advice. Service descriptions are summaries — the terms of any engagement are set out in the agreement for that engagement.'
+        ]
+      },
+      {
+        heading: 'Other businesses and external links',
+        body: [
+          'OneGPS Africa and DekaERP operate their own websites, products and customer agreements. Links from this site to those websites, or to any other external service, are provided for convenience; we are not responsible for the content or terms of websites we do not operate.'
+        ]
+      },
+      {
+        heading: 'Privacy',
+        body: [
+          'How we handle personal information is described in our <a href="/privacy-policy">Privacy Policy</a>.'
+        ]
+      },
+      {
+        heading: 'Governing law and contact',
+        body: [
+          `These terms are governed by the laws of Ghana. Questions can be sent to ${mail(contact.emails[0].display)}.`
+        ]
+      }
+    ]
+  }
+}
