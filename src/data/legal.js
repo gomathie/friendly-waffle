@@ -16,8 +16,8 @@ const ext = (href, label) =>
 
 const mail = (address) => `<a href="mailto:${address}">${address}</a>`
 
-/** Dedicated address for privacy and deletion requests, as supplied for this policy. */
-export const PRIVACY_EMAIL = 'hitracetechnologies@gmail.com'
+/** Address for privacy and deletion requests: the published general enquiries inbox. */
+export const PRIVACY_EMAIL = contact.emails[0].display
 
 /** Legal entity name used in the policy. The brand name stays in site.js. */
 const LEGAL_NAME = 'HiTrace Solutions Ltd'
@@ -61,33 +61,37 @@ export const legalDocuments = {
         ],
         after: [
           '<strong>We do not sell personal data.</strong>',
-          'For fleet services, we handle location, speed, fuel and sensor readings to provide the services our business customers have contracted us for. The fleet customer — usually the driver’s employer or the vehicle owner — decides which vehicles and devices are tracked and how the data is used.'
+          'For fleet services, we handle location, speed, fuel and sensor readings to provide the services our business customers have contracted us for. The fleet customer — usually the driver’s employer or the vehicle owner — decides which vehicles and devices are tracked and how the data is used, and we process that data on the customer’s behalf.'
         ]
       },
       {
         heading: '4. Google user data',
         body: [
-          'We use a workflow automation tool, to run a company-managed publishing workflow for our own social media. The workflow connects through Google OAuth to the Google Drive of a Google account that HiTrace Solutions owns. It does not access the Google accounts or Drive files of customers, website visitors or anyone else.',
-          'Through that connection, the workflow:'
+          'We run an internal publishing workflow for our own social media on a workflow automation tool hosted on our own server. The workflow signs in through Google OAuth as “HiTrace Automation” and connects to one Google account only: a Google Drive account that HiTrace Solutions owns, where we prepare our social media posts. It does not connect to the Google accounts of customers, website visitors or anyone else.',
+          'The permission Google grants this connection covers all the files in that Drive account. The workflow uses it only for the files in our publishing folders, to:'
         ],
         list: [
-          'reads the images and captions we have prepared for our social media posts, and the file details it needs to handle them, such as file names and folder locations;',
-          'moves files between the folders that make up the workflow;',
-          'changes the sharing settings of the files being published, so that our publishing service can retrieve and publish approved posts.'
+          'read the images and captions prepared for our posts, along with the file details it needs to handle them, such as file IDs, file names and folder names;',
+          'move files between the folders that make up the workflow;',
+          'change a file’s sharing to “Anyone with the link” when a post is approved, so that our publishing service can fetch the image and publish it.'
         ],
         after: [
-          '<strong>Who receives this data and why.</strong> Our publishing service receives the images and captions of approved posts, so it can publish them to our social media accounts. We do not transfer Google user data to anyone else, except where the law requires it.',
-          '<strong>Storage and retention.</strong> The files stay in our Google Drive. Our automation server may keep a temporary record of each workflow run, which can include file details and captions; we keep these records only as long as we need them to run and troubleshoot the workflow, and then delete them. Content published through our publishing service stays on our social media accounts until we remove it.',
+          '<strong>Who receives this data and why.</strong>',
+          '<strong>Our staff</strong> — before a post is published, the workflow sends the image, its caption, its folder name and its planned date to a private internal channel of HiTrace Solutions staff through our own bot, so the post can be approved. A confirmation message is sent after each approval.',
+          '<strong>Our publishing service</strong> — for each approved post, our publishing service receives the caption, a link to the image, the social media channel (such as Instagram or LinkedIn) and the scheduled time, so that it can publish the post publicly on our accounts.',
+          'We do not transfer Google user data to anyone else, except where the law requires it. The images and captions are created by us to be published, and once published they are public.',
+          '<strong>Public image links.</strong> When a post is approved, anyone who has the image’s link can view the image. This sharing stays in place after the post is published, until we remove it.',
+          '<strong>Storage and retention.</strong> The original files stay in our Google Drive. Our automation server keeps a record of each workflow run, which can include captions, file IDs and images, and deletes these records automatically after 14 days. Approval messages stay in our private internal channel, and our publishing service keeps a history of published posts, until we delete them. Published posts stay on our social media accounts until we remove them.',
           'We do not use Google user data for advertising, and we do not sell it.',
           `HiTrace Solutions' use and transfer of information received from Google APIs will adhere to the ${ext('https://developers.google.com/terms/api-services-user-data-policy', 'Google API Services User Data Policy')}, including the Limited Use requirements.`,
-          `<strong>Revoking access and deleting data.</strong> Anyone who has granted access to a Google account can remove it at any time at ${ext('https://myaccount.google.com/permissions', 'myaccount.google.com/permissions')}: choose the app, then remove its access. Removing access stops further use but does not delete data already retained. To ask us to delete data we hold that came from Google, email ${mail(PRIVACY_EMAIL)}.`
+          `<strong>Revoking access and deleting data.</strong> Access granted to an app through a Google account can be removed at any time at ${ext('https://myaccount.google.com/permissions', 'myaccount.google.com/permissions')}: choose the app (“HiTrace Automation”), then remove its access. Removing access stops any further use, but it does not delete data that has already been copied. To ask us to delete data we hold that came from Google — including workflow records, approval messages and publishing history — email ${mail(PRIVACY_EMAIL)}.`
         ]
       },
       {
         heading: '5. Sharing',
         body: ['We share personal information only:'],
         list: [
-          'with service providers that help us operate — for website hosting and delivery, messaging, social media scheduling and mapping — and only as much as they need to do that work for us;',
+          'with service providers that help us operate — for website hosting and delivery, internal messaging, social media publishing and mapping — and only as much as they need to do that work for us;',
           'with the business customer a piece of fleet data belongs to;',
           'with authorities, when the law requires it.'
         ],
@@ -111,7 +115,7 @@ export const legalDocuments = {
         ],
         after: [
           `To make a request, email ${mail(PRIVACY_EMAIL)}. Tell us what you are asking for and how we can reach you. We will need to confirm your identity before we act. The Act allows some requests to be limited or refused — for example, where we must keep information by law, or where answering would reveal information about someone else. If that applies, we will tell you why.`,
-          'If you are a driver or operator of a vehicle tracked through our fleet services, your employer or the fleet operator usually decides how that data is used, so please raise your request with them first. If you are not sure who to ask, email us and we will help route your request.',
+          'If you are a driver or operator of a vehicle tracked through our fleet services, your employer or the fleet operator decides how that data is used, so please raise your request with them. If you send the request to us instead, we will pass it to the fleet customer concerned and let you know we have done so.',
           `If you are not satisfied with how we handle your request, you can complain to the ${ext('https://dpc.gov.gh/for-individuals/', 'Data Protection Commission of Ghana')}.`
         ]
       },
