@@ -1,61 +1,81 @@
-# Privacy Policy: review handoff
+# Privacy Policy and Terms of Service: review handoff
 
-**Page:** https://hitracesolutions.com/privacy-policy. Every page links to it as "Privacy Policy" in the footer, and `/privacy` redirects to it.
-**Draft revision:** Last updated 4 December 2026. If approval comes on a later date, change `lastUpdated` in `src/data/legal.js` to that date.
-**Approver:** site owner (you). **Who handles privacy and deletion requests:** management, through info@hitracesolutions.com.
-**Status:** The page is built and checked locally. It is **not deployed** and is waiting for your approval.
+**Status (4 December 2026):** Both pages are **live**. The site owner approved them for publication. No lawyer has reviewed either page.
 
-The page itself has no placeholders. The open items below are facts that the page states and that need a final check.
+| Page | URL | Live in commit |
+| --- | --- | --- |
+| Privacy Policy | <https://hitracesolutions.com/privacy-policy> (`/privacy` redirects here) | e06f9ca (content in 085ba43) |
+| Terms of Service | <https://hitracesolutions.com/terms> | bb93510 |
+
+The content of both pages is in `src/data/legal.js`. Both show "Last updated: 4 December 2026". Update `lastUpdated` whenever the text changes.
+
+**Approver:** site owner. **Privacy and deletion requests:** handled by management through info@hitracesolutions.com.
+
+## Done
+
+### Website
+
+- [x] The `/privacy-policy` page contains all ten sections, including §4 "Google user data". §4 includes the required Limited Use sentence, linked to the Google API Services User Data Policy, and the myaccount.google.com/permissions revoke link.
+- [x] §4 describes the workflow as the workflow owner confirmed it. It names the app as HiTrace Automation, connected to one company Drive account with access to every file in that account. It also covers the internal approval channel, what our publishing service receives, the public "Anyone with the link" sharing, the 14-day retention of workflow run records, and how long approval messages and publishing history are kept.
+- [x] §8 matches what the live site actually loads: Google Analytics on every page with no consent banner, Google Fonts, a Google Maps embed on /contact, and a contact form that opens the visitor's own email app.
+- [x] The page shows no placeholders. Facts not yet confirmed are listed below.
+- [x] The "Privacy Policy" link in the footer of every page now goes to `/privacy-policy`, and so does the cookie banner's link.
+- [x] The sitemap lists `/privacy-policy` and `/terms`.
+- [x] `/terms` has been rewritten as **Terms of Service** in 11 sections. It covers the website and HiTrace Automation, with links to the Privacy Policy, Google's Terms of Service and the revoke page. The governing law is Ghana's.
+
+### Verified on the live site (signed-out browser, 4 December 2026)
+
+- [x] `/privacy-policy` and `/terms` return HTTP 200, stay on hitracesolutions.com, and show the actual pages, not "Page not found".
+- [x] The footer "Privacy Policy" link is present on `/`, `/about`, `/contact` and `/businesses/onegps-africa`.
+- [x] The Google User Data Policy link, the myaccount.google.com/permissions link, the Google Terms of Service link and the info@ mailto links are all on the pages and open in a new tab where they should.
+- [x] The layout was checked at desktop width and at 500px on the local build. It has not been checked on a real phone.
 
 ## Decisions recorded (4 December 2026)
 
-| Topic | Decision | What the page says |
-|---|---|---|
-| Privacy contact | info@hitracesolutions.com | §1, §4, §7, §10 |
-| Fleet data | The fleet customer controls the data and HiTrace processes it for them | §3; §7 directs drivers to their employer and says requests sent to HiTrace are passed to the employer |
-| Google Analytics | Keep it loading on every page (no consent banner) | §8 describes GA, its `_ga` cookies and the opt-out add-on |
-| Drive public links | Keep "Anyone with the link" sharing after posting | §4 says the link stays in place until removed |
-| workflow run data | Kept for 14 days (default) | §4 |
-| Registration number | Not shown on the page | — |
-| Terms of Use | Review as is, together with the privacy page | /terms |
+| Topic | Decision | Where |
+| --- | --- | --- |
+| Privacy contact | info@hitracesolutions.com | Privacy §1, §4, §7, §10; Terms §11 |
+| Fleet data | The fleet customer controls the data and HiTrace processes it for them | Privacy §3 and §7: drivers go to their employer, and requests sent to HiTrace are passed on |
+| Google Analytics | Keep it loading on every page (no consent banner) | Privacy §8 |
+| Drive public links | Keep "Anyone with the link" sharing after posting | Privacy §4 |
+| workflow run data | Kept for 14 days | Privacy §4 |
+| Registration number | Not shown on either page | — |
+| Terms | Publish the rewritten Terms of Service | `/terms` |
 
-## Still to confirm
+## Still to do
 
-### Automation / Google workflow owner
-| # | [TO CONFIRM] |
-|---|---|
-| W1 | **Rename the OAuth app from its default name to "HiTrace Automation"** in Google Auth Platform → Branding before publishing, because the page refers to the app as "HiTrace Automation". |
-| W2 | **Exact OAuth scopes** on the Data access page. The page says the connection has access to *all files in the Drive account*, which matches the standard Drive credential. If the scope turns out to be narrower, adjust §4. |
-| W3 | **14-day retention**: the person who hosts the automation server should confirm that execution pruning is on and the maximum age is 14 days (336 hours). |
-| W4 | **Callback URL** in the automation server's Google Drive credential is `[automation server callback URL]`, and it matches the authorized redirect URI in Google Cloud. |
+### Google Auth Platform → Branding (workflow owner)
+
+| # | Item |
+| --- | --- |
+| G1 | **Rename the app from its default name to "HiTrace Automation".** Both pages already use this name. |
+| G2 | Set the privacy policy link to `https://hitracesolutions.com/privacy-policy`, the same URL as the footer link. |
+| G3 | Set the terms of service link to `https://hitracesolutions.com/terms`. |
+| G4 | Check the exact **OAuth scopes** on the Data access page. Privacy §4 says the connection has access to *all files in the Drive account*. If the scope is narrower, update §4. |
+| G5 | Check that the **callback URL** in the automation server's Google Drive credential is `[automation server callback URL]` and that it matches the authorized redirect URI. |
+| G6 | Once G1–G5 are done and S1 is verified, move the app from **Testing to Production**. It is currently External, Testing. |
+
+### Automation server
+
+| # | Item |
+| --- | --- |
+| W1 | **Confirm the 14-day retention:** execution pruning must be on with a maximum age of 14 days (336 hours). The page already states 14 days as fact. |
 
 ### Website owner
+
 | # | Item |
-|---|---|
-| S1 | **Search Console**: check that hitracesolutions.com is a *verified* domain. It is already listed as an authorized domain. |
-| S2 | **OAuth app homepage**: if you use the HiTrace homepage, note that it does not describe the Drive publishing automation. A short dedicated page would explain the app to a Google reviewer without changing the corporate homepage. |
-| S3 | Open the **Data Protection Commission link** (https://dpc.gov.gh/for-individuals/) in a browser. The link checker could not reach it from the build machine. |
-| S4 | Problems not caused by this change: the LinkedIn company URL returns 404, and https://hosting.wialon.eu on /vw returns 400. |
-| S5 | If a contact-form service (`VITE_CONTACT_ENDPOINT`) or the consent banner is enabled later, update §5 and §8. |
+| --- | --- |
+| S1 | Verify **hitracesolutions.com in Google Search Console**. It is already listed as an authorized domain. |
+| S2 | **OAuth app homepage:** the HiTrace homepage does not describe the Drive publishing automation. If Google's reviewer needs that explained, add a short dedicated page rather than changing the corporate homepage. |
+| S3 | Open the **Data Protection Commission link** (<https://dpc.gov.gh/for-individuals/>) in a browser. The link checker could not reach it from the build machine. |
+| S4 | Fix two broken links that predate this work: the LinkedIn company URL returns 404, and <https://hosting.wialon.eu> on `/vw` returns 400. |
+| S5 | If a contact-form service (`VITE_CONTACT_ENDPOINT`) or the consent banner is turned on later, update Privacy §5 and §8. |
+| S6 | Check both pages on a real phone. |
 
-### Approver (you)
+### Owner / management
+
 | # | Item |
-|---|---|
-| L1 | Read the whole page and the /terms page, then approve both. |
-| L2 | Transfers outside Ghana are not covered. Google, our messaging and publishing services, and Cloudflare may process data abroad. Decide whether the page needs a statement about this. |
-| L3 | Make sure management checks info@hitracesolutions.com for privacy and deletion requests, and knows how to delete the workflow runs, approval messages and publishing history that §4 lists. |
-
-## Google Auth Platform: values to enter (after approval and deploy)
-
-- App name: **HiTrace Automation**
-- Privacy policy URL: `https://hitracesolutions.com/privacy-policy`
-- Terms of service URL: `https://hitracesolutions.com/terms`
-- Authorized domain: `hitracesolutions.com`
-- Current status: External, Testing. Move it to Production only after the privacy page is live.
-
-## After deploy, verify
-
-1. In a private window, open https://hitracesolutions.com/privacy-policy. Check that the policy itself appears, not "Page not found", and that you stay on hitracesolutions.com. The host returns HTTP 200 for any path, so the status code alone proves nothing.
-2. Check that the footer "Privacy Policy" link works on the homepage, /about, /contact and /businesses/onegps-africa.
-3. On a phone, check that the page does not scroll sideways and that links wrap.
-4. Open both Google links: the User Data Policy and myaccount.google.com/permissions.
+| --- | --- |
+| L1 | **Legal review:** neither page has been reviewed by a lawyer. Terms §8 (liability) and §11 (Ghana courts) are the main commitments to check. |
+| L2 | **Transfers outside Ghana** are not covered. Google, our messaging and publishing services, and Cloudflare may process data abroad. Decide whether the Privacy Policy needs a statement about this. |
+| L3 | Make sure management checks info@hitracesolutions.com for privacy and deletion requests and knows how to delete the workflow runs, approval messages and publishing history listed in Privacy §4. |
