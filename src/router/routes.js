@@ -133,8 +133,9 @@ export const routes = [
     component: () => import('../views/LegalView.vue'),
     meta: {
       document: 'terms',
-      title: 'Terms of Use | HiTrace Solutions',
-      description: 'The terms on which the HiTrace Solutions corporate website is made available.'
+      title: 'Terms of Service | HiTrace Solutions',
+      description:
+        'The terms that apply to the HiTrace Solutions website and the HiTrace Automation app, including use of Google services.'
     }
   },
 

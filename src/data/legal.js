@@ -150,44 +150,91 @@ export const legalDocuments = {
   },
   terms: {
     eyebrow: 'Legal',
-    title: 'Terms of Use',
+    title: 'Terms of Service',
     lastUpdated: '4 December 2026',
-    intro: `The terms on which this website is made available by HiTrace Solutions.`,
+    intro: 'The terms that apply when you use the HiTrace Solutions website and the HiTrace Automation app.',
     sections: [
       {
-        heading: 'Using this website',
+        heading: '1. About these terms',
         body: [
-          `This website (${domain}) is provided by ${LEGAL_NAME} for general information about the company and its businesses. By using it you agree to these terms.`
+          `These terms are set by ${LEGAL_NAME} (“HiTrace Solutions”, “we”, “us”, “our”), a technology company based in Kasoa, Ghana. They apply to:`
+        ],
+        list: [
+          `this website, ${domain};`,
+          '<strong>HiTrace Automation</strong>, our internal publishing workflow that connects to Google services, described in section 5.'
+        ],
+        after: [
+          'By using this website or HiTrace Automation, you agree to these terms. If you do not agree, please do not use them.'
         ]
       },
       {
-        heading: 'Content',
-        body: [
-          `The text, graphics, logos and design of this website belong to HiTrace Solutions or are used with permission. You may view and share pages, but you may not reproduce the content commercially without written consent.`
+        heading: '2. Using this website',
+        body: ['You may use this website to learn about HiTrace Solutions and our businesses, and to contact us. You must not:'],
+        list: [
+          'use the website in a way that breaks the law;',
+          'try to gain unauthorised access to the website, its servers or any system connected to it;',
+          'interfere with the website or its security, or put an unreasonable load on it;',
+          'send us anything harmful, such as malware.'
         ]
       },
       {
-        heading: 'Accuracy',
+        heading: '3. Content and trademarks',
         body: [
-          'We keep the information on this site current, but it is provided for general guidance and does not form an offer, a quotation or professional advice. Service descriptions are summaries — the terms of any engagement are set out in the agreement for that engagement.'
+          'The text, graphics, logos and design of this website belong to HiTrace Solutions or are used with permission. The names and logos of HiTrace Solutions and our businesses are our trademarks.',
+          'You may view pages and share links to them. You may not copy or reproduce the content for commercial purposes without our written permission.'
         ]
       },
       {
-        heading: 'Other businesses and external links',
+        heading: '4. Information on this website',
         body: [
-          'OneGPS Africa and DekaERP operate their own websites, products and customer agreements. Links from this site to those websites, or to any other external service, are provided for convenience; we are not responsible for the content or terms of websites we do not operate.'
+          'We work to keep this website accurate and current, but its content is general information. It is not an offer, a quotation or professional advice. Service descriptions are summaries; the terms of any engagement are set out in the agreement for that engagement.'
         ]
       },
       {
-        heading: 'Privacy',
+        heading: '5. HiTrace Automation and Google services',
         body: [
-          'How we handle personal information is described in our <a href="/privacy-policy">Privacy Policy</a>.'
+          'HiTrace Automation is an internal tool. It connects through Google OAuth to a Google Drive account that HiTrace Solutions owns, so that we can prepare, approve and publish our own social media posts. It is not offered to the public or to customers, and only people authorised by HiTrace Solutions may sign in to it or connect it to a Google account.',
+          `How HiTrace Automation handles data from Google — what it reads, who receives it, how long it is kept and how to revoke access — is set out in section 4 of our <a href="/privacy-policy">Privacy Policy</a>. Your use of Google services is also subject to ${ext('https://policies.google.com/terms', 'Google’s Terms of Service')}.`,
+          `Access can be removed at any time at ${ext('https://myaccount.google.com/permissions', 'myaccount.google.com/permissions')}.`
         ]
       },
       {
-        heading: 'Governing law and contact',
+        heading: '6. Our services',
         body: [
-          `These terms are governed by the laws of Ghana. Questions can be sent to ${mail(contact.emails[0].display)}.`
+          'Our services — including fleet tracking, enterprise software, digital and consulting work — are provided under separate agreements with each customer. If one of those agreements conflicts with these terms, the agreement applies.',
+          'OneGPS Africa and DekaERP operate their own websites and products, and their own terms apply to them.'
+        ]
+      },
+      {
+        heading: '7. Links to other websites',
+        body: [
+          'This website links to websites we do not operate, including those of our businesses, our social media pages and Google. These links are provided for convenience. We are not responsible for the content, terms or privacy practices of websites we do not operate.'
+        ]
+      },
+      {
+        heading: '8. Availability and liability',
+        body: [
+          'We provide this website and HiTrace Automation “as is”. We do not promise that they will always be available or free of errors, and we may change or withdraw them at any time.',
+          'To the extent the law allows, HiTrace Solutions is not liable for any loss or damage arising from your use of, or inability to use, this website or HiTrace Automation. Nothing in these terms limits any liability that cannot be limited under the laws of Ghana.'
+        ]
+      },
+      {
+        heading: '9. Privacy',
+        body: [
+          'How we collect and use personal information, including Google user data, is described in our <a href="/privacy-policy">Privacy Policy</a>.'
+        ]
+      },
+      {
+        heading: '10. Changes to these terms',
+        body: [
+          'We may update these terms from time to time. When we do, we will change the “Last updated” date at the top of this page. Continuing to use the website or HiTrace Automation after a change means you accept the updated terms.'
+        ]
+      },
+      {
+        heading: '11. Governing law and contact',
+        body: [
+          'These terms are governed by the laws of Ghana, and the courts of Ghana have jurisdiction over any dispute about them.',
+          `Questions about these terms can be sent to ${mail(PRIVACY_EMAIL)}, or by post to ${LEGAL_NAME}, ${contact.address.street}, ${contact.address.locality}, ${contact.address.country}.`
         ]
       }
     ]
