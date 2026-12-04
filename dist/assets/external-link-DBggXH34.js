@@ -1,4 +1,4 @@
-import{y as a}from"./index-JAc275MB.js";/**
+import{y as a}from"./index-B3qTwr4z.js";/**
  * @license lucide-vue-next v0.460.0 - ISC
  *
  * This source code is licensed under the ISC license.

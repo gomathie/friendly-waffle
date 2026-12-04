@@ -44,6 +44,22 @@
   transform: translateX(0);
 }
 
+/* On phones the side-by-side layouts stack, so there is no "side" to come in
+   from - and an element waiting 24px off to the right pushed the page wider
+   than the screen, letting it wobble sideways under the thumb until it was
+   revealed. Here they rise into place like everything else. */
+@media (max-width: 768px) {
+  .reveal-left,
+  .reveal-right {
+    transform: translateY(24px);
+  }
+
+  .reveal-left.revealed,
+  .reveal-right.revealed {
+    transform: translateY(0);
+  }
+}
+
 .reveal-scale {
   opacity: 0;
   transform: scale(0.9);

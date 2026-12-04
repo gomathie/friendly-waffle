@@ -220,6 +220,7 @@ onUnmounted(() => {
   align-items: center;
   gap: var(--space-3);
   flex-shrink: 0;
+  min-height: 44px;
 }
 
 .header__logo {
@@ -367,7 +368,11 @@ onUnmounted(() => {
 .hamburger {
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  align-items: center;
   gap: 5px;
+  min-width: 44px;
+  min-height: 44px;
   padding: 10px;
   margin-right: -10px;
 }

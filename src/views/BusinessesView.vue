@@ -80,6 +80,7 @@ const chooser = businesses.map((b) => ({ need: b.need, business: b.name, route: 
 }
 
 .chooser__row {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr auto auto;
   align-items: center;
@@ -111,6 +112,25 @@ const chooser = businesses.map((b) => ({ need: b.need, business: b.name, route: 
   font-weight: var(--font-weight-bold);
   color: var(--accent);
   white-space: nowrap;
+}
+
+/* The row looks like a card and reacts like one on hover, so the whole card
+   is the target: the link stretches over it. Only the business name is the
+   link's text, so assistive technology still hears one clear link per row. */
+.chooser__answer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.chooser__row:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.chooser__answer:focus-visible {
+  outline: none;
 }
 
 @media (max-width: 900px) {

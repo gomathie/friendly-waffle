@@ -39,6 +39,16 @@ watch(
   outline: none;
 }
 
+/* Pages are lazy-loaded, and the page transition empties <main> between the
+   old page leaving and the new one arriving. Without a floor, <main> collapses
+   at those moments and the footer jumps up to the top of the screen - on every
+   reload the visitor saw the bottom of the site first, then the page. Keeping
+   <main> at least a screen tall holds the footer below the fold. */
+#main {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
 .page-enter-active,
 .page-leave-active {
   transition: opacity 0.22s ease;

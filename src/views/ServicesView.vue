@@ -196,7 +196,9 @@ const ownersFor = (group) => group.deliveredBy.map(businessById).filter(Boolean)
 }
 
 .jump__link {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0.4rem 0.9rem;
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
@@ -365,6 +367,7 @@ const ownersFor = (group) => group.deliveredBy.map(businessById).filter(Boolean)
 .owner-pill {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;
   gap: var(--space-2);
   padding: 0.5rem 1rem;
   font-size: var(--font-size-sm);

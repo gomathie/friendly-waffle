@@ -283,7 +283,7 @@ onBeforeUnmount(() => applyTilt.cancel())
   }
 
   .biz__relationship {
-    font-size: 0.65rem;
+    font-size: 0.75rem;
   }
 
   .biz__cta {

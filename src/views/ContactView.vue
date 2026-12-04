@@ -188,11 +188,20 @@ const prettyUrl = (url) => url.replace(/^https?:\/\//, '')
   color: var(--color-primary);
 }
 
+/* Phone numbers and addresses are the main thing people tap here on a phone */
+@media (max-width: 768px) {
+  .cinfo__list p a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
 .tag {
   display: inline-block;
   margin-left: var(--space-2);
   padding: 1px 7px;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-muted);
   background: var(--color-surface-alt);

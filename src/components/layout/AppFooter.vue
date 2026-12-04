@@ -217,6 +217,36 @@ const socialIcon = (name) => icons[name] || ''
   color: var(--color-text-light);
 }
 
+/* On touch screens each footer link gets its own 44px row; the spacing that
+   used to sit between rows moves inside the links, so the list looks the same. */
+@media (max-width: 768px) {
+  .footer__links li {
+    margin-bottom: 0;
+  }
+
+  .footer__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .footer__contact-line {
+    align-items: center;
+    margin-bottom: 0;
+    min-height: 44px;
+  }
+
+  .footer__contact-line svg {
+    margin-top: 0;
+  }
+
+  .footer__contact-line a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
 .footer__bottom {
   border-top: 1px solid var(--color-border-dark);
   padding: var(--space-6) 0;

@@ -381,6 +381,15 @@ select {
   transform: translateX(4px);
 }
 
+/* Touch screens: every standalone control is at least 44px tall, the minimum
+   comfortable target for a fingertip. Desktop sizes are untouched. */
+@media (max-width: 768px) {
+  .btn--sm,
+  .link-arrow {
+    min-height: 44px;
+  }
+}
+
 /* ===== Extra button variants ===== */
 .btn--accent {
   background: var(--accent, var(--color-primary));
