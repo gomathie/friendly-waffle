@@ -139,6 +139,18 @@ export const routes = [
     }
   },
 
+  {
+    path: '/hitrace-automation',
+    name: 'HiTrace Automation',
+    component: () => import('../views/LegalView.vue'),
+    meta: {
+      document: 'automation',
+      title: 'HiTrace Automation | HiTrace Solutions',
+      description:
+        'HiTrace Automation is the internal workflow HiTrace Solutions uses to prepare, approve and publish its own social media posts from Google Drive.'
+    }
+  },
+
   // --- Legacy URLs from the previous telematics-first site ---
   { path: '/telematics', redirect: '/businesses/onegps-africa' },
   { path: '/fleet-management', redirect: '/businesses/onegps-africa' },

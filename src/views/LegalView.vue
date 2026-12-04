@@ -4,7 +4,7 @@
 
     <section class="section">
       <div class="container container--narrow legal">
-        <p class="legal__updated">Last updated: <time>{{ doc.lastUpdated }}</time></p>
+        <p v-if="doc.lastUpdated" class="legal__updated">Last updated: <time>{{ doc.lastUpdated }}</time></p>
 
         <!-- Content is static, trusted HTML from src/data/legal.js (links only). -->
         <section v-for="block in doc.sections" :key="block.heading" class="legal__block">

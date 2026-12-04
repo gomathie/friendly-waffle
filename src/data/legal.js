@@ -161,7 +161,7 @@ export const legalDocuments = {
         ],
         list: [
           `this website, ${domain};`,
-          '<strong>HiTrace Automation</strong>, our internal publishing workflow that connects to Google services, described in section 5.'
+          '<strong><a href="/hitrace-automation">HiTrace Automation</a></strong>, our internal publishing workflow that connects to Google services, described in section 5.'
         ],
         after: [
           'By using this website or HiTrace Automation, you agree to these terms. If you do not agree, please do not use them.'
@@ -235,6 +235,51 @@ export const legalDocuments = {
         body: [
           'These terms are governed by the laws of Ghana, and the courts of Ghana have jurisdiction over any dispute about them.',
           `Questions about these terms can be sent to ${mail(PRIVACY_EMAIL)}, or by post to ${LEGAL_NAME}, ${contact.address.street}, ${contact.address.locality}, ${contact.address.country}.`
+        ]
+      }
+    ]
+  },
+  automation: {
+    eyebrow: 'Internal tool',
+    title: 'HiTrace Automation',
+    intro: 'The internal workflow HiTrace Solutions uses to prepare, approve and publish its own social media posts.',
+    sections: [
+      {
+        heading: 'What HiTrace Automation is',
+        body: [
+          `HiTrace Automation is an internal tool run by ${LEGAL_NAME} on our own automation server. It connects through Google sign-in to one Google Drive account that HiTrace Solutions owns, where our team prepares the images and captions for our social media posts.`,
+          'It is not a public product. There is no sign-up, and customers and website visitors are never asked to connect their own Google accounts. Only people authorised by HiTrace Solutions use it.'
+        ]
+      },
+      {
+        heading: 'How it works',
+        body: ['For each post, the workflow:'],
+        list: [
+          'reads the image and caption our team has placed in a publishing folder in our Google Drive;',
+          'sends them, with the folder name and planned date, to a private internal channel of HiTrace Solutions staff for approval;',
+          'when a post is approved, sets the image’s sharing to “Anyone with the link” and sends the caption, image link, channel and scheduled time to our publishing service;',
+          'lets our publishing service publish the post on our Instagram or LinkedIn account at the scheduled time;',
+          'moves the files between workflow folders so we can see which posts are waiting, approved or published.'
+        ]
+      },
+      {
+        heading: 'Google data it uses',
+        body: [
+          'HiTrace Automation uses Google Drive access only for the files in our own publishing folders: to read images and captions, to move files between folders, and to change sharing so our publishing service can publish approved posts. It does not use Google user data for advertising, and it does not sell it.',
+          `HiTrace Solutions' use and transfer of information received from Google APIs will adhere to the ${ext('https://developers.google.com/terms/api-services-user-data-policy', 'Google API Services User Data Policy')}, including the Limited Use requirements.`,
+          'Who receives the data, how long it is kept and how to ask for deletion are set out in section 4 of our <a href="/privacy-policy">Privacy Policy</a>.'
+        ]
+      },
+      {
+        heading: 'Revoking access',
+        body: [
+          `Access granted to HiTrace Automation can be removed at any time at ${ext('https://myaccount.google.com/permissions', 'myaccount.google.com/permissions')}.`
+        ]
+      },
+      {
+        heading: 'Policies and contact',
+        body: [
+          `Use of HiTrace Automation is covered by our <a href="/privacy-policy">Privacy Policy</a> and <a href="/terms">Terms of Service</a>. For questions, email ${mail(PRIVACY_EMAIL)}.`
         ]
       }
     ]
