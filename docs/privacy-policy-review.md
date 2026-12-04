@@ -4,8 +4,8 @@
 
 | Page | URL | Live in commit |
 | --- | --- | --- |
-| Privacy Policy | <https://hitracesolutions.com/privacy-policy> (`/privacy` redirects here) | e06f9ca (content in 085ba43) |
-| Terms of Service | <https://hitracesolutions.com/terms> | bb93510 |
+| Privacy Policy | <https://hitracesolutions.com/privacy-policy> (`/privacy` redirects here) | 4856376 (content in 354aad6) |
+| Terms of Service | <https://hitracesolutions.com/terms> | d9922de |
 
 The content of both pages is in `src/data/legal.js`. Both show "Last updated: 4 December 2026". Update `lastUpdated` whenever the text changes.
 
