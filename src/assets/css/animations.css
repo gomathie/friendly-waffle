@@ -77,6 +77,21 @@
   transform: translateY(0);
 }
 
+/* The landing page arrives still: hero entrance animations only play on
+   in-app navigation. `first-load` is removed from <html> in main.js on the
+   first route change. */
+.first-load .phero__eyebrow,
+.first-load .phero__title,
+.first-load .phero__sub,
+.first-load .phero__tags,
+.first-load .phero__actions,
+.first-load .hhero__eyebrow,
+.first-load .hhero__title,
+.first-load .hhero__sub,
+.first-load .hhero__actions {
+  animation: none !important;
+}
+
 /* ===== Hero Animations ===== */
 /* Deliberately short travel. At 40px the staggered hero lines read as the page
    sliding upward on arrival rather than as a settle. */

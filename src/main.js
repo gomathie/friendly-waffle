@@ -1,4 +1,4 @@
-import { createApp } from 'vue'
+import { createApp, nextTick } from 'vue'
 import App from './App.vue'
 import router from './router'
 import './assets/css/variables.css'
@@ -22,6 +22,10 @@ const root = document.documentElement
 
 // While this class is set, reveal transitions are suppressed (see animations.css).
 root.classList.add('reveal-boot')
+// While this class is set, the hero entrance animation is suppressed: the
+// first page a visitor lands on should simply be there, not slide into place.
+// It is lifted on the first in-app navigation, where the animation is welcome.
+root.classList.add('first-load')
 
 const observer = new IntersectionObserver(
   (entries) => {
@@ -55,14 +59,26 @@ const observeRevealElements = () => {
   })
 }
 
-// Vue has mounted synchronously above, so the first pass sees real geometry.
-revealWhatIsAlreadyVisible()
-observeRevealElements()
+// Routes are lazy-loaded, so the landing page's content does not exist when
+// the app mounts. Wait until the first route's component has loaded and
+// rendered, so the first pass sees the real page and its real geometry.
+router.isReady().then(async () => {
+  await nextTick()
+  revealWhatIsAlreadyVisible()
+  observeRevealElements()
 
-// Two frames: the first lets the instant reveals paint, the second lifts the
-// suppression so everything revealed from here on animates normally.
-requestAnimationFrame(() => {
-  requestAnimationFrame(() => root.classList.remove('reveal-boot'))
+  // Two frames: the first lets the instant reveals paint, the second lifts the
+  // suppression so everything revealed from here on animates normally.
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => root.classList.remove('reveal-boot'))
+  })
+
+  // Registered after the initial navigation, so this first fires on the
+  // visitor's next page change.
+  const stopListening = router.afterEach(() => {
+    root.classList.remove('first-load')
+    stopListening()
+  })
 })
 
 // Catch elements Vue Router mounts later. On a route change the incoming page
